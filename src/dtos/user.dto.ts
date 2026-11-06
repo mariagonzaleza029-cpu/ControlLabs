@@ -1,6 +1,8 @@
 export interface ICreateUserDTO {
+  id: number;
+  email: string;
   nombre: string;
   rol: string;
-  estado: string;
-  numeroDocumento: number;
+  activo: string;
+  
 }

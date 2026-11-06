@@ -8,10 +8,12 @@ const isCreateUserDTO = (value: unknown): value is ICreateUserDTO => {
 
     const user = value as Record<string, unknown>;
     return (
+        typeof user.id === 'number' && Number.isInteger(user.id) &&
+        typeof user.email === 'string' && user.email.trim() !== '' &&
         typeof user.nombre === 'string' && user.nombre.trim() !== '' &&
         typeof user.rol === 'string' && user.rol.trim() !== '' &&
-        typeof user.estado === 'string' && user.estado.trim() !== '' &&
-        typeof user.numeroDocumento === 'number' && Number.isInteger(user.numeroDocumento) 
+        typeof user.activo === 'string' && user.activo.trim() !== '' 
+        
     );
 };
 
