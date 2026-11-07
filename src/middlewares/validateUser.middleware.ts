@@ -1,34 +1,45 @@
 import { Request, Response, NextFunction } from 'express';
 import { ICreateUserDTO } from '../dtos/user.dto';
 
-const isCreateUserDTO = (value: unknown): value is ICreateUserDTO => {
-    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-        return false;
-    }
+const isUuid = (value: unknown): value is string =>
+  typeof value === 'string' &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
-    const user = value as Record<string, unknown>;
-    return (
-        typeof user.id === 'number' && Number.isInteger(user.id) &&
-        typeof user.email === 'string' && user.email.trim() !== '' &&
-        typeof user.nombre === 'string' && user.nombre.trim() !== '' &&
-        typeof user.rol === 'string' && user.rol.trim() !== '' &&
-        typeof user.activo === 'string' && user.activo.trim() !== '' 
-        
-    );
+const isCreateUserDTO = (value: unknown): value is ICreateUserDTO => {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false;
+  }
+
+  const user = value as Record<string, unknown>;
+  const allowedFields = new Set([
+     'id',
+    'email',
+    'nombre',
+    'rol',
+    'activo'
+  ]);
+  return (
+    Object.keys(user).every((key) => allowedFields.has(key)) &&
+    isUuid(user.id) &&
+    isUuid(user.email) &&
+    isUuid(user.nombre) &&
+    typeof user.numeroPc === 'number' &&
+    Number.isInteger(user.numeroPc)
+  );
 };
 
 export const validateUserPayload = (
-    req: Request,
-    res: Response,
-    next: NextFunction
+  req: Request,
+  res: Response,
+  next: NextFunction
 ): void => {
-    const body: unknown = req.body;
-    if (!isCreateUserDTO(body)) {
-        res.status(400).json({
-            success: false,
-            error: 'Datos del usuario inválidos.'
-        });
-        return;
-    }
-    next();
+  const body: unknown = req.body;
+  if (!isCreateUserDTO(body)) {
+    res.status(400).json({
+      success: false,
+      error: 'Datos del préstamo inválidos.'
+    });
+    return;
+  }
+  next();
 };
