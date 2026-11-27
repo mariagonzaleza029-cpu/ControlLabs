@@ -2,7 +2,7 @@ import { ICreateUserDTO } from '../dtos/user.dto';
 
 export type UserStatus = 'PENDIENTE_APROBACION' | 'APROBADO_Y_FIRMADO';
 
-export interface Loan extends ICreateUserDTO {
+export interface User extends ICreateUserDTO {
   id: number;
   estado:UserStatus;
   createdAt: string;
@@ -13,10 +13,10 @@ export interface UserFilters {
   roomId?: string;
 }
 
-export interface LoanRepository {
-  create(input: ICreateUserDTO): Promise<Loan>;
-  findAll(filters?: UserFilters): Promise<Loan[]>;
-  findById(id: number): Promise<Loan | null>;
+export interface UserRepository {
+  create(input: ICreateUserDTO): Promise<User>;
+  findAll(filters?: UserFilters): Promise<User[]>;
+  findById(id: number): Promise<User | null>;
   updateStatus(
     id: number,
     expectedStatus: UserStatus,
