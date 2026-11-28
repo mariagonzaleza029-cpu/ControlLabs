@@ -1,25 +1,14 @@
-import { ICreateUserDTO } from '../dtos/user.dto';
+import { UserRole } from '../auth/roles';
 
-export type UserStatus = 'PENDIENTE_APROBACION' | 'APROBADO_Y_FIRMADO';
-
-export interface User extends ICreateUserDTO {
-  id: number;
-  estado:UserStatus;
-  createdAt: string;
-  acceptedAt: string | null;
-}
-
-export interface UserFilters {
-  roomId?: string;
+export interface AuthUser {
+  id: string;
+  email: string;
+  nombre: string;
+  rol: UserRole;
+  activo: boolean;
+  passwordHash: string | null;
 }
 
 export interface UserRepository {
-  create(input: ICreateUserDTO): Promise<User>;
-  findAll(filters?: UserFilters): Promise<User[]>;
-  findById(id: number): Promise<User | null>;
-  updateStatus(
-    id: number,
-    expectedStatus: UserStatus,
-    status: UserStatus
-  ): Promise<User | null>;
+  findByEmail(email: string): Promise<AuthUser | null>;
 }
