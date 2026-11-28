@@ -1,6 +1,10 @@
 import { Router } from 'express';
-import { LoanController } from '../controllers/loan.controller';
-import {validateLoanIdParameter, validateLoanPayload,validateLoanSearchQuery} from '../middlewares/validateLoan.middleware';
+import { LoanController } from '../Controllers/loan.controller';
+import {
+  validateLoanIdParameter,
+  validateLoanPayload,
+  validateLoanSearchQuery
+} from '../middlewares/validateLoan.middleware';
 
 const router = Router();
 
