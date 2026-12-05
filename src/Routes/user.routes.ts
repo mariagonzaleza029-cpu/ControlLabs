@@ -1,14 +1,44 @@
 import { Router } from 'express';
 import { UserController } from '../Controllers/user.controller';
-import { validateUserPayload } from '../middlewares/validateUser.middleware';
+import { authenticate, authorize } from '../middlewares/auth.middleware';
+import {validateChangePasswordPayload,validateUserIdParameter,validateUserPayload,validateUserSearchQuery,validateUserStatusPayload,validateUserUpdatePayload
+} from '../middlewares/validateUser.middleware';
 
 const router = Router();
 
-router.get('/search', UserController.getUsersByFilter);
-router.post('/', validateUserPayload, UserController.createUser);
-router.put('/:id/accept', UserController.acceptUserInventory);
-router.get('/:id', UserController.getUserById);
-router.patch('/:id/accept',UserController.changeUserEmail)
-router.patch('/:id/status',UserController.changeUserStatus)
+router.use(authenticate);
+router.get(
+  '/search',
+  authorize('ADMIN', 'GUARDA'),
+  validateUserSearchQuery,
+  UserController.getUsersByFilter
+);
+router.patch(
+  '/me/password',
+  authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'),
+  validateChangePasswordPayload,
+  UserController.changeOwnPassword
+);
+router.post('/', authorize('ADMIN'), validateUserPayload, UserController.createUser);
+router.get(
+  '/:id',
+  authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'),
+  validateUserIdParameter,
+  UserController.getUserById
+);
+router.patch(
+  '/:id',
+  authorize('ADMIN'),
+  validateUserIdParameter,
+  validateUserUpdatePayload,
+  UserController.updateUser
+);
+router.patch(
+  '/:id/status',
+  authorize('ADMIN'),
+  validateUserIdParameter,
+  validateUserStatusPayload,
+  UserController.changeUserStatus
+);
 
 export default router;
