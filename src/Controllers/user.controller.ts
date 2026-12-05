@@ -4,7 +4,6 @@ import { UserRole } from '../auth/roles';
 import { userService } from '../container';
 import {IChangePasswordDTO,IChangeUserStatusDTO,ICreateUserDTO,IUpdateUserDTO
 } from '../dtos/user.dto';
-import { UserService } from '../services/user.service';
 
 export class UserController {
   public static createUser = async (
@@ -13,7 +12,7 @@ export class UserController {
     next: NextFunction
   ): Promise<void> => {
     try {
-      const user = await UserService.createUser(req.body);
+      const user = await userService.createUser(req.body);
       res.status(201).json({ success: true, data: user });
     } catch (error) {
       next(error);
@@ -27,7 +26,7 @@ export class UserController {
   ): Promise<void> => {
     try {
       const { rol, activo, q } = req.query;
-      const users = await UserService.getUsers(requireUser(req), {
+      const users = await userService.getUsers(requireUser(req), {
         // El validador ya comprobó que rol es uno de los tres permitidos.
         ...(rol ? { rol: rol as UserRole } : {}),
         ...(activo !== undefined ? { activo: activo === 'true' } : {}),
@@ -58,7 +57,7 @@ export class UserController {
     next: NextFunction
   ): Promise<void> => {
     try {
-      const user = await UserService.updateUser(requireUser(req), req.params.id, req.body);
+      const user = await userService.updateUser(requireUser(req), req.params.id, req.body);
       res.status(200).json({ success: true, data: user });
     } catch (error) {
       next(error);
@@ -71,7 +70,7 @@ export class UserController {
     next: NextFunction
   ): Promise<void> => {
     try {
-      const user = await UserService.changeStatus(
+      const user = await userService.changeStatus(
         requireUser(req),
         req.params.id,
         req.body.activo
@@ -88,7 +87,7 @@ export class UserController {
     next: NextFunction
   ): Promise<void> => {
     try {
-      await UserService.changeOwnPassword(requireUser(req), req.body);
+      await userService.changeOwnPassword(requireUser(req), req.body);
       res.status(200).json({ success: true, data: { message: 'Contraseña actualizada.' } });
     } catch (error) {
       next(error);
