@@ -31,7 +31,7 @@ model Room {
   equipment    Equipment[]
   loans        Loan[]
 
-  @@map("rooms")
+  @@map("environments")
 }
 
 model Equipment {
@@ -45,7 +45,7 @@ model Equipment {
   incidents    Incident[]
 
   @@index([roomId], map: "idx_equipment_room")
-  @@map("equipment")
+  @@map("computers")
 }
 
 model Loan {
@@ -62,7 +62,7 @@ model Loan {
   guard        User       @relation("LoanGuard", fields: [guardaId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
   @@index([roomId, createdAt(sort: Desc)], map: "idx_loans_room_created")
-  @@map("loans")
+  @@map("loan")
 }
 
 model Incident {
