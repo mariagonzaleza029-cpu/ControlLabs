@@ -1,9 +1,10 @@
 import { NextFunction, Request, Response } from 'express';
 import { requireUser } from '../auth/require-user';
 import { UserRole } from '../auth/roles';
-import { UserService } from '../container';
+import { userService } from '../container';
 import {IChangePasswordDTO,IChangeUserStatusDTO,ICreateUserDTO,IUpdateUserDTO
 } from '../dtos/user.dto';
+import { UserService } from '../services/user.service';
 
 export class UserController {
   public static createUser = async (
@@ -38,13 +39,13 @@ export class UserController {
     }
   };
 
-  public static getUserById = async (
+    public static getUserById = async (
     req: Request<{ id: string }>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
     try {
-      const user = await UserService.getUser(requireUser(req), req.params.id);
+      const user = await userService.getUser(requireUser(req), req.params.id);
       res.status(200).json({ success: true, data: user });
     } catch (error) {
       next(error);

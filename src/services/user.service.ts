@@ -8,6 +8,21 @@ import { PublicUser, UserFilters, UserRepository } from '../repositories/user.re
 const BCRYPT_ROUNDS = 12;
 
 export class UserService {
+  static changeOwnPassword(arg0: AuthenticatedUser, body: IChangePasswordDTO) {
+    throw new Error('Method not implemented.');
+  }
+  static changeStatus(arg0: AuthenticatedUser, id: string, activo: boolean) {
+    throw new Error('Method not implemented.');
+  }
+  static updateUser(arg0: AuthenticatedUser, id: string, body: IUpdateUserDTO) {
+    throw new Error('Method not implemented.');
+  }
+  static getUsers(arg0: AuthenticatedUser, arg1: { q?: string | undefined; activo?: boolean | undefined; rol?: "ADMIN" | "GUARDA" | "INSTRUCTOR" | undefined; }) {
+    throw new Error('Method not implemented.');
+  }
+  static createUser(body: ICreateUserDTO) {
+    throw new Error('Method not implemented.');
+  }
   constructor(private readonly userRepository: UserRepository) {}
 
   public async createUser(input: ICreateUserDTO): Promise<PublicUser> {
